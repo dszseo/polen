@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks'
 import { leer, guardar, guardarPrevision, leerPrevisionGuardada, type Config, type Zona } from './lib/config'
-import { TIPOS, tipo, nivel, peor, bajarPrevision, enTemporada, franjas, type Prevision, type Nivel, type Dia } from './lib/polen'
+import { TIPOS, tipo, nivel, peor, bajarPrevision, enTemporada, franjas, CREDITOS, rutaFoto, type Prevision, type Nivel, type Dia, type TipoPolen } from './lib/polen'
 import { MEDIDAS, CONSEJO_LLUVIA } from './lib/medidas'
 
 type Pestana = 'hoy' | 'hacer' | 'ajustes'
@@ -152,7 +152,10 @@ function Hoy(p: { cfg: Config; zona?: Zona; datos: Prevision | null; hoy: string
         return (
           <section class="tarjeta">
             <div class="fila">
-              <h2>{t!.nombre}<small class="tecnico">{t!.tecnico}</small></h2>
+              <div class="titulo">
+                {t!.foto && <img class="mini-foto" src={rutaFoto(t!.foto)} alt="" loading="lazy" />}
+                <h2>{t!.nombre}<small class="tecnico">{t!.tecnico}</small></h2>
+              </div>
               <span class={`nivel n-${n}`}>{d0 ? TEXTO[n] : '—'}</span>
             </div>
             {d0 && (
@@ -182,12 +185,15 @@ function Hoy(p: { cfg: Config; zona?: Zona; datos: Prevision | null; hoy: string
         <section class="tarjeta">
           <h2>Sin previsión diaria</h2>
           {sinPrevision.map((t) => (
-            <p class="detalle">
-              <b>{t!.nombre}</b> <i class="tecnico">({t!.tecnico})</i>: {enTemporada(t!) ? <span class="aviso">en temporada ahora</span> : 'fuera de temporada'} (suele ser de {t!.temporadaTexto}).
+            <p class="detalle con-foto">
+              {t!.foto && <img class="mini-foto" src={rutaFoto(t!.foto)} alt="" loading="lazy" />}
+              <span><b>{t!.nombre}</b> <i class="tecnico">({t!.tecnico})</i>: {enTemporada(t!) ? <span class="aviso">en temporada ahora</span> : 'fuera de temporada'} (suele ser de {t!.temporadaTexto}).</span>
             </p>
           ))}
         </section>
       )}
+
+      <Galeria tipos={p.cfg.polenes.map(tipo).filter((t): t is TipoPolen => !!t)} />
 
       <p class="pie">
         Previsión de Copernicus (servicio europeo del aire) vía Open-Meteo{hora && <>, consultada a las {hora}</>}.{' '}
@@ -195,6 +201,47 @@ function Hoy(p: { cfg: Config; zona?: Zona; datos: Prevision | null; hoy: string
         <button class="enlace" onClick={p.recargar}>Actualizar</button>
       </p>
     </>
+  )
+}
+
+// Fotos de cada planta para ver a qué tiene alergia. Las gramíneas, con cada especie que nombra el informe.
+function Galeria(p: { tipos: TipoPolen[] }) {
+  const tipos = p.tipos.filter((t) => t.foto)
+  if (!tipos.length) return null
+  return (
+    <section class="tarjeta">
+      <h2>Así son tus alergias</h2>
+      <p class="detalle suave">Las plantas que dan tu alergia. Si las ves cerca en su temporada, mejor alejarse un poco.</p>
+      {tipos.map((t) => (
+        <div class="planta">
+          <img class="foto" src={rutaFoto(t.foto!)} alt={t.nombre} loading="lazy" />
+          <h3>{t.nombre}<small class="tecnico">{t.tecnico}</small></h3>
+          <p class="detalle">Época de polen: {t.temporadaTexto}.</p>
+          {t.especies && (
+            <>
+              <p class="detalle">En tu informe salen estas gramíneas:</p>
+              <div class="especies">
+                {t.especies.map((e) => (
+                  <figure>
+                    <img src={rutaFoto(e.foto)} alt={e.nombre} loading="lazy" />
+                    <figcaption>{e.nombre}<small class="tecnico">{e.tecnico}</small></figcaption>
+                  </figure>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      ))}
+      <details class="creditos">
+        <summary>Autores de las fotos</summary>
+        <ul>
+          {CREDITOS.map((c) => (
+            <li><a href={c.url} target="_blank" rel="noopener">{c.foto}</a>: {c.autor}, {c.licencia}</li>
+          ))}
+        </ul>
+        <p>Fotos de Wikimedia Commons.</p>
+      </details>
+    </section>
   )
 }
 

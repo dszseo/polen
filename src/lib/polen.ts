@@ -9,6 +9,9 @@ export interface TipoPolen {
   tecnico: string
   // cómo suele aparecer en las pruebas de alergia (extractos habituales del prick)
   informe: string
+  // foto de la planta (public/plantas/<foto>.webp) y, si el informe nombra especies sueltas, cada una con la suya
+  foto?: string
+  especies?: { nombre: string; tecnico: string; foto: string }[]
   // variable de Open-Meteo (CAMS) si hay previsión; si no, solo se informa de la temporada
   variable?: string
   // umbrales de granos/m³ (media del día): bajo hasta `moderado`, alto desde `alto`
@@ -22,14 +25,14 @@ export interface TipoPolen {
 // Umbrales de la Red Palinocam (Comunidad de Madrid), los mismos que cita la REA:
 // gramíneas 1-25 bajo, 26-50 moderado, >50 alto; olivo, plátano y cupresáceas 1-50, 51-200, >200.
 export const TIPOS: TipoPolen[] = [
-  { id: 'gramineas', nombre: 'Gramíneas', tecnico: 'Poaceae', informe: 'gramíneas, Phleum pratense, Lolium perenne (ballico), Cynodon dactylon (grama), Secale cereale (centeno)', variable: 'grass_pollen', moderado: 26, alto: 51, temporada: [4, 5, 6, 7], temporadaTexto: 'abril a julio, sobre todo mayo y junio' },
-  { id: 'olivo', nombre: 'Olivo', tecnico: 'Olea europaea', informe: 'olivo, Olea europaea', variable: 'olive_pollen', moderado: 51, alto: 201, temporada: [5, 6], temporadaTexto: 'mayo y junio' },
-  { id: 'arizonica', nombre: 'Arizónica (cupresáceas)', tecnico: 'Cupressus arizonica (Cupressaceae)', informe: 'arizónica, Cupressus arizonica, cupresáceas', moderado: 51, alto: 201, temporada: [1, 2, 3], temporadaTexto: 'enero a marzo' },
-  { id: 'platano', nombre: 'Plátano de sombra', tecnico: 'Platanus × hispanica', informe: 'plátano de sombra, Platanus hispanica, Platanus acerifolia', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
+  { id: 'gramineas', nombre: 'Gramíneas', foto: 'phleum', especies: [{ nombre: 'Ballico', tecnico: 'Lolium perenne', foto: 'lolium' }, { nombre: 'Grama', tecnico: 'Cynodon dactylon', foto: 'cynodon' }, { nombre: 'Centeno', tecnico: 'Secale cereale', foto: 'secale' }, { nombre: 'Fleo', tecnico: 'Phleum pratense', foto: 'phleum' }], tecnico: 'Poaceae', informe: 'gramíneas, Phleum pratense, Lolium perenne (ballico), Cynodon dactylon (grama), Secale cereale (centeno)', variable: 'grass_pollen', moderado: 26, alto: 51, temporada: [4, 5, 6, 7], temporadaTexto: 'abril a julio, sobre todo mayo y junio' },
+  { id: 'olivo', nombre: 'Olivo', foto: 'olivo', tecnico: 'Olea europaea', informe: 'olivo, Olea europaea', variable: 'olive_pollen', moderado: 51, alto: 201, temporada: [5, 6], temporadaTexto: 'mayo y junio' },
+  { id: 'arizonica', nombre: 'Arizónica (cupresáceas)', foto: 'arizonica', tecnico: 'Cupressus arizonica (Cupressaceae)', informe: 'arizónica, Cupressus arizonica, cupresáceas', moderado: 51, alto: 201, temporada: [1, 2, 3], temporadaTexto: 'enero a marzo' },
+  { id: 'platano', nombre: 'Plátano de sombra', foto: 'platano', tecnico: 'Platanus × hispanica', informe: 'plátano de sombra, Platanus hispanica, Platanus acerifolia', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
   // Parietaria y Salsola: Palinocam las mide (ortigas y parietarias; quenopodiáceas/amarantáceas) pero CAMS no da previsión.
   // Temporada según Madrid Salud: urticáceas, máximo en primavera y principio del verano; quenopodiáceas, en verano y principio del otoño.
-  { id: 'parietaria', nombre: 'Parietaria (ortigas y parietarias)', tecnico: 'Parietaria judaica (Urticaceae)', informe: 'Parietaria, Parietaria judaica, Parietaria officinalis', moderado: 51, alto: 201, temporada: [3, 4, 5, 6, 7], temporadaTexto: 'primavera y principio del verano' },
-  { id: 'salsola', nombre: 'Salsola (quenopodiáceas)', tecnico: 'Salsola kali (Amaranthaceae)', informe: 'Salsola, Salsola kali, cenizo, quenopodiáceas', moderado: 51, alto: 201, temporada: [7, 8, 9, 10], temporadaTexto: 'verano y principio del otoño' },
+  { id: 'parietaria', nombre: 'Parietaria (ortigas y parietarias)', foto: 'parietaria', tecnico: 'Parietaria judaica (Urticaceae)', informe: 'Parietaria, Parietaria judaica, Parietaria officinalis', moderado: 51, alto: 201, temporada: [3, 4, 5, 6, 7], temporadaTexto: 'primavera y principio del verano' },
+  { id: 'salsola', nombre: 'Salsola (quenopodiáceas)', foto: 'salsola', tecnico: 'Salsola kali (Amaranthaceae)', informe: 'Salsola, Salsola kali, cenizo, quenopodiáceas', moderado: 51, alto: 201, temporada: [7, 8, 9, 10], temporadaTexto: 'verano y principio del otoño' },
   { id: 'abedul', nombre: 'Abedul', tecnico: 'Betula pendula', informe: 'abedul, Betula', variable: 'birch_pollen', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
   { id: 'artemisa', nombre: 'Artemisa', tecnico: 'Artemisia vulgaris', informe: 'artemisa, Artemisia vulgaris', variable: 'mugwort_pollen', moderado: 51, alto: 201, temporada: [8, 9], temporadaTexto: 'agosto y septiembre' },
 ]
@@ -122,3 +125,18 @@ export function franjas(horas: number[]): string {
   const txt = tramos.map(([a, b]) => `${a} a ${b + 1} h`)
   return txt.length > 1 ? `${txt.slice(0, -1).join(', ')} y ${txt[txt.length - 1]}` : txt[0]
 }
+
+// Fotos de Wikimedia Commons con licencia libre (autor y licencia, como piden).
+export const CREDITOS = [
+  { foto: 'olivo', autor: 'Vvlasenko', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Air_Olive_1.JPG' },
+  { foto: 'arizonica', autor: 'Cricket Raspet (iNaturalist)', licencia: 'CC BY 4.0', url: 'https://commons.wikimedia.org/wiki/File:Hesperocyparis_arizonica_-_Cricket_Raspet_01.jpg' },
+  { foto: 'platano', autor: 'Bogdan', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Platanus_x_hispanica_leaves_fruit_bgiu.jpg' },
+  { foto: 'parietaria', autor: 'Krzysztof Ziarnek, Kenraiz', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Parietaria_judaica_kz01.jpg' },
+  { foto: 'salsola', autor: 'Krzysztof Ziarnek, Kenraiz', licencia: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Salsola_kali_subsp._kali_kz04.jpg' },
+  { foto: 'lolium', autor: 'Rasbak', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Lolium_perenne_Engels_raaigras_doorschietend.jpg' },
+  { foto: 'cynodon', autor: 'Bidgee', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Cynodon_dactylon_2.jpg' },
+  { foto: 'secale', autor: 'LSDSL', licencia: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Ear_of_rye.jpg' },
+  { foto: 'phleum', autor: 'Blokenearexeter', licencia: 'CC0', url: 'https://commons.wikimedia.org/wiki/File:Timothy_grass.jpg' },
+]
+
+export const rutaFoto = (f: string) => `${import.meta.env.BASE_URL}plantas/${f}.webp`

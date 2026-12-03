@@ -77,3 +77,21 @@ nav button.activo { opacity: 1; color: var(--acento); }
 /* nombre botánico (el del informe de alergia) */
 .tecnico { font-style: italic; font-weight: 400; color: var(--suave); font-size: .85em; }
 h2 small.tecnico { display: block; font-size: .8rem; margin-top: 2px; }
+
+/* fotos de las plantas */
+.titulo { display: flex; align-items: center; gap: 10px; }
+.mini-foto { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex: none; }
+.con-foto { display: flex; gap: 10px; align-items: flex-start; }
+.planta { padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.planta:first-of-type { border-top: 0; }
+.planta .foto { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; display: block; }
+.planta h3 { margin: 10px 0 2px; font-size: 1.05rem; }
+.especies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 6px; }
+.especies figure { margin: 0; }
+.especies img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+.especies figcaption { font-size: .9rem; margin-top: 4px; }
+.especies figcaption small { display: block; }
+.creditos { margin-top: 10px; font-size: .8rem; color: var(--suave); }
+.creditos a { color: inherit; }
+.creditos ul { padding-left: 18px; margin: 6px 0; }
+h3 small.tecnico { display: block; font-size: .8rem; margin-top: 2px; }
