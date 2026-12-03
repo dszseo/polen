@@ -5,6 +5,10 @@ export type Nivel = 'nulo' | 'bajo' | 'moderado' | 'alto'
 export interface TipoPolen {
   id: string
   nombre: string
+  // nombre botánico, el que suele traer el informe de alergia
+  tecnico: string
+  // cómo suele aparecer en las pruebas de alergia (extractos habituales del prick)
+  informe: string
   // variable de Open-Meteo (CAMS) si hay previsión; si no, solo se informa de la temporada
   variable?: string
   // umbrales de granos/m³ (media del día): bajo hasta `moderado`, alto desde `alto`
@@ -18,12 +22,16 @@ export interface TipoPolen {
 // Umbrales de la Red Palinocam (Comunidad de Madrid), los mismos que cita la REA:
 // gramíneas 1-25 bajo, 26-50 moderado, >50 alto; olivo, plátano y cupresáceas 1-50, 51-200, >200.
 export const TIPOS: TipoPolen[] = [
-  { id: 'gramineas', nombre: 'Gramíneas', variable: 'grass_pollen', moderado: 26, alto: 51, temporada: [4, 5, 6, 7], temporadaTexto: 'abril a julio, sobre todo mayo y junio' },
-  { id: 'olivo', nombre: 'Olivo', variable: 'olive_pollen', moderado: 51, alto: 201, temporada: [5, 6], temporadaTexto: 'mayo y junio' },
-  { id: 'arizonica', nombre: 'Arizónica (cupresáceas)', moderado: 51, alto: 201, temporada: [1, 2, 3], temporadaTexto: 'enero a marzo' },
-  { id: 'platano', nombre: 'Plátano de sombra', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
-  { id: 'abedul', nombre: 'Abedul', variable: 'birch_pollen', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
-  { id: 'artemisa', nombre: 'Artemisa', variable: 'mugwort_pollen', moderado: 51, alto: 201, temporada: [8, 9], temporadaTexto: 'agosto y septiembre' },
+  { id: 'gramineas', nombre: 'Gramíneas', tecnico: 'Poaceae', informe: 'gramíneas, Phleum pratense, Lolium perenne (ballico), Cynodon dactylon (grama), Secale cereale (centeno)', variable: 'grass_pollen', moderado: 26, alto: 51, temporada: [4, 5, 6, 7], temporadaTexto: 'abril a julio, sobre todo mayo y junio' },
+  { id: 'olivo', nombre: 'Olivo', tecnico: 'Olea europaea', informe: 'olivo, Olea europaea', variable: 'olive_pollen', moderado: 51, alto: 201, temporada: [5, 6], temporadaTexto: 'mayo y junio' },
+  { id: 'arizonica', nombre: 'Arizónica (cupresáceas)', tecnico: 'Cupressus arizonica (Cupressaceae)', informe: 'arizónica, Cupressus arizonica, cupresáceas', moderado: 51, alto: 201, temporada: [1, 2, 3], temporadaTexto: 'enero a marzo' },
+  { id: 'platano', nombre: 'Plátano de sombra', tecnico: 'Platanus × hispanica', informe: 'plátano de sombra, Platanus hispanica, Platanus acerifolia', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
+  // Parietaria y Salsola: Palinocam las mide (ortigas y parietarias; quenopodiáceas/amarantáceas) pero CAMS no da previsión.
+  // Temporada según Madrid Salud: urticáceas, máximo en primavera y principio del verano; quenopodiáceas, en verano y principio del otoño.
+  { id: 'parietaria', nombre: 'Parietaria (ortigas y parietarias)', tecnico: 'Parietaria judaica (Urticaceae)', informe: 'Parietaria, Parietaria judaica, Parietaria officinalis', moderado: 51, alto: 201, temporada: [3, 4, 5, 6, 7], temporadaTexto: 'primavera y principio del verano' },
+  { id: 'salsola', nombre: 'Salsola (quenopodiáceas)', tecnico: 'Salsola kali (Amaranthaceae)', informe: 'Salsola, Salsola kali, cenizo, quenopodiáceas', moderado: 51, alto: 201, temporada: [7, 8, 9, 10], temporadaTexto: 'verano y principio del otoño' },
+  { id: 'abedul', nombre: 'Abedul', tecnico: 'Betula pendula', informe: 'abedul, Betula', variable: 'birch_pollen', moderado: 51, alto: 201, temporada: [3, 4], temporadaTexto: 'marzo y abril' },
+  { id: 'artemisa', nombre: 'Artemisa', tecnico: 'Artemisia vulgaris', informe: 'artemisa, Artemisia vulgaris', variable: 'mugwort_pollen', moderado: 51, alto: 201, temporada: [8, 9], temporadaTexto: 'agosto y septiembre' },
 ]
 
 export const tipo = (id: string) => TIPOS.find((t) => t.id === id)

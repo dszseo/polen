@@ -152,7 +152,7 @@ function Hoy(p: { cfg: Config; zona?: Zona; datos: Prevision | null; hoy: string
         return (
           <section class="tarjeta">
             <div class="fila">
-              <h2>{t!.nombre}</h2>
+              <h2>{t!.nombre}<small class="tecnico">{t!.tecnico}</small></h2>
               <span class={`nivel n-${n}`}>{d0 ? TEXTO[n] : '—'}</span>
             </div>
             {d0 && (
@@ -183,7 +183,7 @@ function Hoy(p: { cfg: Config; zona?: Zona; datos: Prevision | null; hoy: string
           <h2>Sin previsión diaria</h2>
           {sinPrevision.map((t) => (
             <p class="detalle">
-              <b>{t!.nombre}</b>: {enTemporada(t!) ? <span class="aviso">en temporada ahora</span> : 'fuera de temporada'} (suele ser de {t!.temporadaTexto}).
+              <b>{t!.nombre}</b> <i class="tecnico">({t!.tecnico})</i>: {enTemporada(t!) ? <span class="aviso">en temporada ahora</span> : 'fuera de temporada'} (suele ser de {t!.temporadaTexto}).
             </p>
           ))}
         </section>
@@ -299,7 +299,8 @@ function Ajustes(p: { cfg: Config; cambiar: (c: Config) => void }) {
           <label class="check">
             <input type="checkbox" checked={cfg.polenes.includes(t.id)} onChange={() => togglePolen(t.id)} />
             <span>
-              {t.nombre}
+              {t.nombre} <i class="tecnico">({t.tecnico})</i>
+              <small>En el informe: {t.informe}</small>
               {!t.variable && <small>sin previsión diaria: solo temporada</small>}
             </span>
           </label>

@@ -73,3 +73,7 @@ nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-cont
 nav button { flex: 1; max-width: 186px; background: none; border: 0; padding: 10px 0 8px; font-size: 1.3rem; opacity: .6; }
 nav button span { display: block; font-size: .75rem; margin-top: 2px; }
 nav button.activo { opacity: 1; color: var(--acento); }
+
+/* nombre botánico (el del informe de alergia) */
+.tecnico { font-style: italic; font-weight: 400; color: var(--suave); font-size: .85em; }
+h2 small.tecnico { display: block; font-size: .8rem; margin-top: 2px; }
